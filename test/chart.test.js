@@ -56,15 +56,3 @@ test('popular scanners return directional results with a score and a reason', ()
   assert.throws(() => SC.run('nope', up, 0), /Unknown scanner/); assert.equal(SC.run('cross', up.slice(0, 50), 0), null, 'not enough history');
 });
 
-test('themes: scoring, growth needed to reach Rs 1,000 Cr and band filter', () => {
-  const TH = require('../renderer/lib/themes');
-  assert.equal(TH.score({ m: 5, c: 5, b: 5, v: 5 }), 100); assert.equal(TH.score({ m: 1, c: 1, b: 1, v: 1 }), 0); assert.equal(TH.score(null), null);
-  assert.ok(TH.score({ m: 5, c: 1, b: 1, v: 1 }, { m: 100, c: 0, b: 0, v: 0 }) === 100, 'weights are respected');
-  assert.ok(Math.abs(TH.needCagr(250, 4) - (Math.pow(4, 0.25) - 1) * 100) < 1e-9); assert.equal(TH.needCagr(0, 5), null);
-  assert.ok(Math.abs(TH.yearsAt(500, 100) - 1) < 1e-9); assert.equal(TH.yearsAt(1200, 25), 0);
-  assert.equal(TH.verdict({ m: 4.5, c: 4, b: 4.5, v: 4 }, 81), 'Strong candidate'); assert.equal(TH.verdict({ m: 4, c: 3, b: 5, v: 2 }, 62), 'Needs proof', 'one weak pillar blocks a strong verdict'); assert.equal(TH.verdict(null, null), 'Not analysed');
-  assert.ok(TH.inBand(271) && !TH.inBand(474) && !TH.inBand(null));
-  const ids = new Set(TH.THEMES.map((t) => t.id)); assert.ok(TH.CANDS.every((c) => ids.has(c.theme)) && new Set(TH.CANDS.map((c) => c.sym)).size === TH.CANDS.length);
-  for (const c of TH.CANDS.filter((x) => x.pat != null)) { assert.ok(c.s && Object.values(c.s).every((x) => x >= 1 && x <= 5) && c.facts.length && c.risk, c.sym); }
-  assert.ok(TH.CANDS.filter((c) => TH.inBand(c.pat)).length >= 5);
-});

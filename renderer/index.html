@@ -8,7 +8,9 @@
   <span id="srcBadge" class="badge">connecting…</span><span id="mktBadge" class="badge">market</span>
   <span id="feedMsg" class="feed"></span>
   <button id="swBtn" class="btn small thbtn" style="margin-left:auto" title="Ranked swing trade ideas, long and short, for 3 to 90 days">Swing trade ideas</button>
-  <button id="thBtn" class="btn small thbtn" title="Themes with multi-year tailwinds and small companies that could become Rs 1,000 Cr PAT businesses">Long-term themes</button>
+  <button id="pfBtn" class="btn small thbtn">Portfolio</button>
+  <button id="darkBtn" class="btn small" title="Light or dark">Dark mode</button>
+  <button id="helpBtn" class="btn small" title="How to use">Help</button>
 </header>
 <main>
   <aside id="left">
@@ -50,22 +52,7 @@
       <div id="swList"></div>
       <div class="note">Ranked checklist ideas from chart patterns, indicators, scanners, sector strength and any fundamentals entered: trend, trigger, momentum, weekly chart, sector, then PAT growth, debt and guidance. Each is back-tested on that stock\'s own history. Not a prediction or advice: size small and always use the stop.</div>
     </div>
-    <div id="thModal" class="modal" hidden><div class="mbox th">
-      <div class="mh"><b>Themes &amp; compounders</b><span class="mut">Companies with FY26 PAT of Rs 100-400 Cr in themes with multi-year tailwinds, scored on what it takes to reach Rs 1,000 Cr PAT</span><button id="thClose" class="tg">✕</button></div>
-      <div class="thb">
-        <div class="thl"><div class="thh">Themes <span class="mut" title="Judgement, edit nothing here: it is a starting view">tailwind strength</span></div><div id="thThemes"></div>
-          <div class="thh" style="margin-top:12px">Score weights</div><div id="thW"></div>
-          <div class="thh" style="margin-top:12px">Filters</div>
-          <label class="thf">PAT from (Rs Cr)<input id="thLo" type="number" value="100" min="0"></label><label class="thf">PAT to (Rs Cr)<input id="thHi" type="number" value="400" min="0"></label><label class="thf">Growth to assume (% a year)<input id="thG" type="number" value="25" min="1" max="100"></label>
-          <label class="thf chk"><input id="thUn" type="checkbox"> Show names not yet researched</label>
-        </div>
-        <div class="thr"><div class="thtop"><span id="thCount" class="mut"></span><span class="sp"></span><button id="thAddAll" class="btn small">Save these as a watchlist</button><button id="thAddCo" class="btn small">＋ Add a company</button></div>
-          <div class="thtab"><table id="thTable"></table></div>
-          <div id="thDetail" class="thd"></div>
-          <div class="note" style="padding:6px 2px">Profit figures marked verified were read from FY26 results coverage (year to March 2026). The 1-5 scores and theme strengths are judgements to challenge, not facts, and nothing here is advice or a prediction. Check filings before acting.</div>
-        </div>
-      </div>
-    </div></div>
+    <div id="thModal" class="modal" hidden></div>
   </section>
   <aside id="right">
     <div id="setups" class="setups">
@@ -86,10 +73,15 @@
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
 <script src="lib/indlib.js"></script>
 <script src="lib/charttypes.js"></script>
-<script src="lib/themes.js"></script>
+<script src="lib/portfolio.js"></script>
 <script src="renderer.js"></script>
 <script src="chart.js"></script>
 <script src="draw.js"></script>
-<script src="themes.js"></script>
+<dialog id="pf"><form method="dialog"><button class="btn" style="float:right">Close</button></form><h3>My portfolio</h3><div id="pfTotal"></div>
+<div class="pfadd"><input id="pfSym" placeholder="Symbol, e.g. TCS"><input id="pfQty" type="number" min="1" placeholder="Quantity"><input id="pfBuy" type="number" min="0" step="0.05" placeholder="Buy price"><button id="pfAdd" class="btn primary">Add</button></div>
+<table><thead><tr><th>Stock</th><th>Qty</th><th>Bought</th><th>Now</th><th>P/L ₹</th><th>P/L %</th><th></th></tr></thead><tbody id="pfRows"></tbody></table>
+<button id="pfExport" class="btn">Export CSV</button> <label>Import CSV (replaces list) <input id="pfImport" type="file" accept=".csv" style="width:auto"></label></dialog>
+<dialog id="guide"><h3>Welcome to TradeNest</h3><ol><li>Pick your data source in the <b>Settings</b> tab. Free Yahoo data works straight away.</li><li>Add stocks using the search box above the watchlist.</li><li>Click a stock to see its chart. Use the <b>Alerts</b> tab to be notified.</li><li>Use <b>Portfolio</b> to track profit and loss.</li></ol><p>Not financial advice.</p><form method="dialog"><button class="btn primary">Got it</button></form></dialog>
 <script src="swing.js"></script>
+<script src="extras.js"></script>
 </body></html>

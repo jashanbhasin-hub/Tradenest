@@ -133,3 +133,9 @@ button,input,select{border-radius:9px}
 .meter i{background:#1d1b34}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5b45d6;outline-offset:1px}
 @media(max-width:1200px){main{grid-template-columns:300px minmax(0,1fr) 230px;gap:6px;padding:6px}}
+html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;width:min(720px,92vw);background:#fff;color:var(--txt)}
+dialog::backdrop{background:#1d1b3466}
+dialog table{width:100%;border-collapse:collapse;margin:10px 0}dialog td,dialog th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.pfadd{display:flex;gap:8px;margin:10px 0}
+html.dark header{filter:invert(1) hue-rotate(180deg)}
