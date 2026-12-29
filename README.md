@@ -2,7 +2,7 @@
 
 A Windows desktop app for NSE stocks: live charts, watchlists, alerts, swing trade ideas and long-term themes.
 
-![TradeNest](screenshots/main.png)
+![TradeNest](Screenshot/main.png)
 
 ## Built with
 Electron, JavaScript, TradingView Lightweight Charts
