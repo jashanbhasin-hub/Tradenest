@@ -1,6 +1,6 @@
 # TradeNest
 
-A Windows desktop app for NSE stocks: live charts, watchlists, alerts, swing trade ideas and long-term themes.
+A Windows desktop app for NSE stocks: live charts, watchlists, alerts, swing trade ideas and a portfolio tracker.
 
 ![TradeNest](Screenshot/main.png)
 
@@ -18,7 +18,7 @@ If Electron fails to install, run `fix.bat`.
 Yahoo Finance (free, delayed), Zerodha Kite, Groww, or demo data.
 
 ## AI help
-I used AI help to merge my two versions, redesign the interface and add Windows support.
+I used AI help to merge my two versions and add Windows support.
 
 ## Disclaimer
 For learning only. Not financial advice.
