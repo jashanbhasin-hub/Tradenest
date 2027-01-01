@@ -22,3 +22,6 @@ I used AI help to merge my two versions and add Windows support.
 
 ## Disclaimer
 For learning only. Not financial advice.
+
+## How I built it
+I built the first two versions with help from my father. I then used AI assistance to merge & redesign the app and also add new features.
