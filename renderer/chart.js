@@ -114,6 +114,7 @@ function setPriceLines(p) {
 // ---------------- apply a payload ----------------
 function applyChart(p) {
   const msg = $('chartMsg');
+  if (!p.error && p.bars.length && OT.replayCut) p = OT.replayCut(p);
   if (p.error || !p.bars.length) { msg.style.display = 'flex'; msg.textContent = p.error || 'No data for this stock / timeframe'; return; }
   msg.style.display = 'none';
   const bars = p.bars, n = bars.length, type = ST.type, isP = type === 'pnf';

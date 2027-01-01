@@ -19,6 +19,7 @@
     <div id="watch"></div>
   </aside>
   <section id="center">
+<div class="probar"><button id="rpBtn" class="btn">Bar replay</button><button id="ppBtn" class="btn">Paper trade</button><button id="moreBtn" class="btn">More</button><button id="focusBtn" class="btn">Focus chart</button><span id="replayBar" hidden><button id="rpPlay" class="btn primary">Play</button><button id="rpStep" class="btn">Next candle</button><button id="rpExit" class="btn">Exit replay</button></span></div>
     <div class="bar">
       <div class="nav"><button id="navBack" class="nb" title="Back (Alt+Left)" disabled>◀</button><button id="navFwd" class="nb" title="Forward (Alt+Right)" disabled>▶</button></div>
       <div><span id="title" class="title">—</span> <span id="price" class="price"></span> <span id="chg"></span></div>
@@ -74,6 +75,7 @@
 <script src="lib/indlib.js"></script>
 <script src="lib/charttypes.js"></script>
 <script src="lib/portfolio.js"></script>
+<script src="lib/paper.js"></script>
 <script src="renderer.js"></script>
 <script src="chart.js"></script>
 <script src="draw.js"></script>
@@ -82,6 +84,10 @@
 <table><thead><tr><th>Stock</th><th>Qty</th><th>Bought</th><th>Now</th><th>P/L ₹</th><th>P/L %</th><th></th></tr></thead><tbody id="pfRows"></tbody></table>
 <button id="pfExport" class="btn">Export CSV</button> <label>Import CSV (replaces list) <input id="pfImport" type="file" accept=".csv" style="width:auto"></label></dialog>
 <dialog id="guide"><h3>Welcome to TradeNest</h3><ol><li>Pick your data source in the <b>Settings</b> tab. Free Yahoo data works straight away.</li><li>Add stocks using the search box above the watchlist.</li><li>Click a stock to see its chart. Use the <b>Alerts</b> tab to be notified.</li><li>Use <b>Portfolio</b> to track profit and loss.</li></ol><p>Not financial advice.</p><form method="dialog"><button class="btn primary">Got it</button></form></dialog>
+<dialog id="paper"><form method="dialog"><button class="btn" style="float:right">Close</button></form><h3 id="ppTitle"></h3><div id="ppSum"></div>
+<div class="pfadd"><input id="ppQty" type="number" min="1" placeholder="Quantity"><input id="ppNote" placeholder="Why this trade?"><button id="ppBuy" class="btn primary">Buy (virtual)</button></div>
+<h4>Open trades</h4><table><tbody id="ppOpen"></tbody></table><h4>Journal</h4><table><tbody id="ppLog"></tbody></table></dialog>
 <script src="swing.js"></script>
 <script src="extras.js"></script>
+<script src="pro.js"></script>
 </body></html>

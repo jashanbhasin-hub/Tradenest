@@ -139,3 +139,9 @@ dialog::backdrop{background:#1d1b3466}
 dialog table{width:100%;border-collapse:collapse;margin:10px 0}dialog td,dialog th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
 .pfadd{display:flex;gap:8px;margin:10px 0}
 html.dark header{filter:invert(1) hue-rotate(180deg)}
+/* less crowded */
+#center .btn,#center .tfs button,#center .tog button{padding:4px 8px;font-size:12.5px}
+#center .adv{display:none}#center.more .adv{display:inline-block}
+main.focus{grid-template-columns:minmax(0,1fr) 270px}main.focus #right{display:none}main.focus #center{grid-column:1}main.focus #left{grid-column:2}
+.probar{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--line)}
+#replayBar:not([hidden]){display:flex;gap:6px;align-items:center}
